@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Dia das Mães 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #ffe6f0, #fff);
+      color: #333;
+      text-align: center;
+    }
+
+    header {
+      background: #ff99cc;
+      color: white;
+      padding: 40px 20px;
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 1.3em;
+    }
+
+    .container {
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 600px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+      color: #ff66a3;
+    }
+
+    .heart {
+      font-size: 40px;
+      animation: pulse 1.5s infinite;
+      color: #ff4d88;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #777;
+    }
+
+    button {
+      background: #ff66a3;
+      border: none;
+      padding: 12px 20px;
+      color: white;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1em;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background: #ff3385;
+    }
+
+    .hidden-message {
+      display: none;
+      margin-top: 15px;
+      font-style: italic;
+      color: #cc0066;
+    }
+
+    /* INTRO */
+    #intro {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background:#ffe6f0;
+      z-index: 9999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .scissors {
+      font-size: 50px;
+      animation: cut 2s ease forwards;
+    }
+
+    @keyframes cut {
+      0% { transform: translateX(-200px); }
+      100% { transform: translateX(200px); }
+    }
+
+    #intro.hide {
+      opacity: 0;
+      visibility: hidden;
+      transition: 1s;
+    }
+
+    /* CARROSSEL */
+    .carousel {
+      position: relative;
+      max-width: 320px;
+      margin: 20px auto;
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    .carousel img {
+      min-width: 100%;
+      border-radius: 15px;
+    }
+
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #ff66a3;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    .prev { left: 5px; }
+    .next { right: 5px; }
+
+    /* BOLINHAS */
+    .dots {
+      margin-top: 10px;
+    }
+
+    .dot {
+      height: 10px;
+      width: 10px;
+      margin: 5px;
+      background: #ccc;
+      border-radius: 50%;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .active {
+      background: #ff66a3;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div id="intro">
+  <div class="scissors">✂️</div>
+</div>
+
+<header>
+  <h1>Feliz Dia das Mães 💐</h1>
+  <p>Um pequeno gesto para a pessoa mais importante do mundo</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Para Você, Mamãe ❤️</h2>
+    <p>
+      Hoje é o seu dia, mas todos os dias são especiais por ter você na minha vida.
+      Obrigado por cada abraço, conselho e amor infinito.
+    </p>
+    <div class="heart">❤️</div>
+  </div>
+
+  <div class="card">
+    <h2>Mensagem Especial</h2>
+    <p>
+      Mãe, você é a razão do meu sorriso, minha inspiração e meu porto seguro.
+      Te amo mais do que palavras podem expressar!
+    </p>
+
+    <button onclick="mostrarMensagem()">Clique para uma surpresa</button>
+
+    <p class="hidden-message" id="mensagem">
+      💖 Você é a melhor mãe do mundo! 💖
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Galeria de Amor</h2>
+    <p>Adicione aqui fotos especiais da sua mãe 💕</p>
+
+    <div class="carousel" id="carousel">
+      <button class="prev" onclick="moverSlide(-1)">❮</button>
+
+      <div class="carousel-track">
+        <img src="images/bolo.jpg">
+        <img src="images/cabelu.jpg">
+        <img src="images/mae.jpg">
+        <img src="images/mamae.jpg">
+      </div>
+
+      <button class="next" onclick="moverSlide(1)">❯</button>
+    </div>
+
+    <div class="dots" id="dots"></div>
+  </div>
+
+</div>
+
+<footer>
+  Feito com amor 💝 | Dia das Mães 2026
+</footer>
+
+<script>
+let index = 0;
+let startX = 0;
+
+const track = document.querySelector(".carousel-track");
+const slides = document.querySelectorAll(".carousel img");
+const dotsContainer = document.getElementById("dots");
+
+/* criar bolinhas */
+slides.forEach((_, i) => {
+  const dot = document.createElement("span");
+  dot.classList.add("dot");
+  if(i === 0) dot.classList.add("active");
+  dot.onclick = () => irParaSlide(i);
+  dotsContainer.appendChild(dot);
+});
+
+function atualizarCarousel() {
+  track.style.transform = `translateX(-${index * 100}%)`;
+
+  document.querySelectorAll(".dot").forEach(dot => dot.classList.remove("active"));
+  document.querySelectorAll(".dot")[index].classList.add("active");
+}
+
+function moverSlide(dir) {
+  index += dir;
+  if(index < 0) index = slides.length - 1;
+  if(index >= slides.length) index = 0;
+  atualizarCarousel();
+}
+
+function irParaSlide(i){
+  index = i;
+  atualizarCarousel();
+}
+
+/* AUTO PLAY */
+setInterval(() => {
+  moverSlide(1);
+}, 3000);
+
+/* SWIPE MOBILE */
+const carousel = document.getElementById("carousel");
+
+carousel.addEventListener("touchstart", e => {
+  startX = e.touches[0].clientX;
+});
+
+carousel.addEventListener("touchend", e => {
+  let endX = e.changedTouches[0].clientX;
+
+  if(startX - endX > 50) moverSlide(1);
+  if(endX - startX > 50) moverSlide(-1);
+});
+
+/* INTRO */
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    document.getElementById("intro").classList.add("hide");
+  }, 2000);
+});
+
+function mostrarMensagem() {
+  document.getElementById("mensagem").style.display = "block";
+}
+</script>
+
+</body>
+</html>
